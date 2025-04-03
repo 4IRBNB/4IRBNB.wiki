@@ -124,7 +124,7 @@ public class BaseResponse<D> {
 
 ### Service
 
-- 서비스의 메소드명은 해당 메소드가 제공하는 기능이나 업무를 명확하게 설명하는 동사로 시작
+- 서비스의 메소드명은 해당 메소드가 제공하는 기능이나 업무를 명확하게 설명하는 동사로 시작 <br>
 예) processOrder, calculateTotalPrice, cancelReservation 등
 
 
