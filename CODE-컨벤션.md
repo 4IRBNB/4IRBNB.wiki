@@ -120,7 +120,7 @@ public class BaseResponse<D> {
 - `create`
 - `update`
 - `delete`
-예) getUserById, createUser, updateUser, deleteUser 등
+<br> 예) getUserById, createUser, updateUser, deleteUser 등
 
 ### Service
 
