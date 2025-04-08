@@ -4,9 +4,9 @@
 
 파라미터 | 타입 | 필수여부 | 설명 | 특이사항
 -- | -- | -- | -- | --
-Authorization | String | 필수 | JWT 토큰 | ALL
-Content-Type | String | 필수 | application/json |  
-reservationId | UUID | 필수 | 예약 ID |  
+Authorization | String | O | JWT 토큰 | ALL
+Content-Type | String | O | application/json |  
+reservationId | UUID | O | 예약 ID |  
 
 
 <!-- notionvc: 005bd2b6-b7fd-446e-a429-d7dfbc1a3e7b --><!--EndFragment-->
