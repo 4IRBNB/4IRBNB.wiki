@@ -16,7 +16,7 @@ reservationId | UUID | 필수 | 예약 ID |  
 <html>
 <body>
 <!--StartFragment--><h3><strong>요청 예시</strong></h3>
-<pre><code class="language-json">GET /api/payments/{paymentId}
+<pre><code class="language-json">GET /api/payments?resevationId=UUID
 </code></pre>
 <h3><strong>응답 예시</strong></h3>
 <pre><code class="language-json">{
