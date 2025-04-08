@@ -37,7 +37,7 @@ Content-Type | String | 필수 | application/json |  
 </code></pre>
 <h3>Exception</h3>
 
-상황 | 맞는 Id가 없을 때 
+상황 | 찾는 ID가 없을 때 
 -- | -- 
 HTTP Status | O 
 Exception | NullPointEception
