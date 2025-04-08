@@ -1,9 +1,9 @@
 ### Rquest Header
 
-파라미터 | 타입 | 필수여부 | 설명 | 권한
+파라미터 | 타입 | 필수여부 | 설명 | 특이사하아
 -- | -- | -- | -- | --
-Authorization | String | 필수 | JWT 토큰 | ALL
-Content-Type | String | 필수 | application/json |  
+Authorization | String | O | JWT 토큰 | ALL
+Content-Type | String | O | application/json |  
 
 ### 요청 예시
 ```
