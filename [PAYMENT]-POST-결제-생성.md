@@ -37,10 +37,10 @@ Content-Type | String | 필수 | application/json |  
 </code></pre>
 <h3>Exception</h3>
 
-상황 | 맞는 Id가 없을 때 |  
--- | -- | --
-HTTP Status | O |  
-Exception | NullPointEception |  
+상황 | 맞는 Id가 없을 때 
+-- | -- 
+HTTP Status | O 
+Exception | NullPointEception
 
 
 <!-- notionvc: 5a042ac1-9ade-4c64-8a51-055076c5e218 --><!--EndFragment-->
