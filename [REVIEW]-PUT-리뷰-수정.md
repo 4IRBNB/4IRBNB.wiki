@@ -2,7 +2,7 @@
 
 파라미터 | 타입 | 필수여부 | 설명 | 권한
 -- | -- | -- | -- | --
-Authorization | String | 필수 | JWT 토큰 | ALL
+Authorization | String | 필수 | JWT 토큰 | CUSTOMER
 Content-Type | String | 필수 | application/json
 
 
