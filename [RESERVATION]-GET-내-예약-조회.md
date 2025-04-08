@@ -3,7 +3,7 @@
 파라미터 | 타입 | 필수여부 | 설명 | 특이사항
 -- | -- | -- | -- | --
 Authorization | String | O | JWT 토큰 |  
-Content-Type | String | 필수 | application/json |  
+Content-Type | String | O | application/json |  
 page | Integer | X | 페이지 |  
 size | Integer | X | 페이지 당 사이즈 |  
 sort | String | X | 정렬방식 |  
