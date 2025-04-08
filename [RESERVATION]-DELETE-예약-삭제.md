@@ -4,8 +4,10 @@
 
 파라미터 | 타입 | 필수여부 | 설명 | 특이사항
 -- | -- | -- | -- | --
-Authorization | String | 필수 | JWT 토큰 | MASTER, MANAGER
-Content-Type | String | 필수 | application/json |  
+Authorization | String | O | JWT 토큰 |  
+page | Integer | X | 페이지 |  
+size | Integer | X | 페이지 당 사이즈 |  
+sort | String | X | 정렬방식 |  
 
 
 <!-- notionvc: 6049e4dd-120b-429d-ac6a-21eb712c3f85 --><!--EndFragment-->
