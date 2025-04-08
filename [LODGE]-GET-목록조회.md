@@ -4,6 +4,10 @@
 | 파라미터 | 타입 | 필수여부 | 설명 | 권한 |
 | -- | -- | -- | -- | -- |
 | Authorization | String |  | JWT 토큰 | ALL |
+|page | Integer | X | 페이지 |  
+|size | Integer | X | 페이지 당 사이즈 |  
+|sort | String | X | 정렬방식 |  
+
 
 <br>
 
