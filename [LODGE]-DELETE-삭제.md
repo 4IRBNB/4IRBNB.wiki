@@ -32,7 +32,8 @@ POST /api/lodges/{lodgeId}
 "pagination": null,
 "description": "SUCCESS",
 "status": "200 OK"
-}```
+}
+```
 
 <br>
 
