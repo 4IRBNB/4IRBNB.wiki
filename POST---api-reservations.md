@@ -10,10 +10,14 @@
 
 # 요청 예시
 ```
+POST /api/reservations
+
 {
-  "reservationId" : UUID,
+  "userId" : UUID,
+  "lodgeId" : UUID,
   "price" : Long,
-  "couponUsage" : Boolean
+  "checkInDate" : LocalDateTime,
+  "checkOutDate" : LocalDateTime
  }
 ```
 
@@ -23,11 +27,11 @@
 ```
 {
 "data":{
-  "paymentId" : UUID,
-  "reservationId" : UUID,
+  "userId" : UUID,
+  "lodgeId" : UUID,
   "price" : Long,
-  "createAt" : LoalDateTime,
-  "paymentStatus" : String
+  "checkInDate" : LocalDateTime,
+  "checkOutDate" : LocalDateTime
  },
 "pagination" : null,
 "description" : "SUCCESS",
@@ -38,7 +42,7 @@
 <br>
 
 # Execption
-| 상황 | 맞는 ID가 없을 때 |
-| -- | -- |
-| HTTP Status | O |
-| Exception | NullPointEception |
+| 상황 | 맞는 ID가 없을 때 | 권한이 없을 때 |
+| -- | -- | -- |
+| HTTP Status | O | O | 
+| Exception | NullPointEception | AccessDeniedException |
