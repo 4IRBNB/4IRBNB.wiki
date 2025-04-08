@@ -1,3 +1,8 @@
+### Request Header
+파라미터 | 타입 | 필수여부 | 설명 | 권한
+-- | -- | -- | -- | --
+Authorization | String |   | JWT 토큰 | ALL
+
 ### 요청 예시
 
 ```
