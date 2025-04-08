@@ -1,6 +1,6 @@
 ### Rquest Header
 
-파라미터 | 타입 | 필수여부 | 설명 | 특이사하아
+파라미터 | 타입 | 필수여부 | 설명 | 특이사항
 -- | -- | -- | -- | --
 Authorization | String | O | JWT 토큰 | ALL
 Content-Type | String | O | application/json |  
