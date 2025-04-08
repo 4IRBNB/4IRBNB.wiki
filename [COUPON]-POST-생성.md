@@ -10,7 +10,7 @@
 
 # 요청 예시
 ```
-POST /api/lodges
+POST /api/coupons
 
 {
 ”user_id”: Long
