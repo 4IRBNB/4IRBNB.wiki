@@ -4,7 +4,6 @@
 | 파라미터 | 타입 | 필수여부 | 설명 | 권한 |
 | -- | -- | -- | -- | -- |
 | Authorization | String |  | JWT 토큰 | ALL |
-| Content-Type | String |  | application/json |  
 
 <br>
 
