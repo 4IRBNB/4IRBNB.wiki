@@ -1,0 +1,44 @@
+<html>
+<body>
+<!--StartFragment--><h3><strong>Request Header</strong></h3>
+
+파라미터 | 타입 | 필수여부 | 설명 | 특이사항
+-- | -- | -- | -- | --
+Authorization | String | 필수 | JWT 토큰 | ALL
+Content-Type | String | 필수 | application/json |  
+
+
+<!-- notionvc: 18123404-98f0-4600-9a8a-91fd69dddeda --><!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment--><h3><strong>요청 예시</strong></h3>
+<pre><code class="language-json">GET /api/payments/{paymentId}
+</code></pre>
+<h3><strong>응답 예시</strong></h3>
+<pre><code class="language-json">{
+&quot;data&quot;:{
+  &quot;paymentId&quot; : UUID,
+  &quot;reservationId&quot; : UUID,
+  &quot;price&quot; : Long,
+  &quot;createAt&quot; : LoalDateTime,
+  &quot;paymentStatus&quot; : String
+ },
+&quot;pagination&quot; : null,
+&quot;description&quot; : &quot;SUCCESS&quot;,
+&quot;status&quot;: &quot;200 OK&quot;
+}
+</code></pre>
+<h3>Exception</h3>
+
+상황 | 맞는 Id가 없을 때 | 권한이 없을때
+-- | -- | --
+HTTP Status | O | O
+Exception | NullPointEception | AccessDeniedException
+
+
+<!-- notionvc: 6c1b00eb-3b50-4893-b817-f7db664d6b04 --><!--EndFragment-->
+</body>
+</html>
