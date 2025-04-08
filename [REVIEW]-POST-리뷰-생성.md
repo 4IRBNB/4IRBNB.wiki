@@ -37,7 +37,10 @@ POST /api/reviews
 
 ### Exception
 
-상황 | 맞는 Id가 없을 때 | 권한이 없을때
+상황 | HTTP Status | Exception 메시지
 -- | -- | --
-HTTP Status | O | O
-Exception | NullPointException | AccessDeniedException
+존재하지 않는 유저 ID 또는 숙소 ID | 404 Not Found | "존재하지 않는 유저 또는 숙소입니다."
+리뷰 작성 권한 없음  | 403 Forbidden | "리뷰 작성 권한이 없습니다."
+동일 숙소에 중복 리뷰 작성 시 | 400 Bad Request | "이미 해당 숙소에 대한 리뷰를 작성하셨습니다."
+
+
