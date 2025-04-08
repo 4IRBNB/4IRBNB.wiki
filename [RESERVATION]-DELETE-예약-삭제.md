@@ -4,8 +4,8 @@
 
 파라미터 | 타입 | 필수여부 | 설명 | 특이사항
 -- | -- | -- | -- | --
-Authorization | String | 필수 | JWT 토큰 | MASTER, MANAGER
-Content-Type | String | 필수 | application/json |  
+Authorization | String | O | JWT 토큰 | MASTER, MANAGER
+Content-Type | String | O | application/json |  
 
 
 <!-- notionvc: be518fc3-43ac-4fa8-bda6-91ec067029e6 --><!--EndFragment-->
