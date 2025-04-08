@@ -4,10 +4,19 @@
 
 파라미터 | 타입 | 필수여부 | 설명 | 특이사항
 -- | -- | -- | -- | --
-Authorization | String | O | JWT 토큰 |  
-page | Integer | X | 페이지 |  
-size | Integer | X | 페이지 당 사이즈 |  
-sort | String | X | 정렬방식 |  
+<html>
+<body>
+<!--StartFragment--><h3><strong>Request Header</strong></h3>
+
+파라미터 | 타입 | 필수여부 | 설명 | 특이사항
+-- | -- | -- | -- | --
+Authorization | String | 필수 | JWT 토큰 | MASTER, MANAGER
+Content-Type | String | 필수 | application/json |  
+
+
+<!-- notionvc: be518fc3-43ac-4fa8-bda6-91ec067029e6 --><!--EndFragment-->
+</body>
+</html>
 
 
 <!-- notionvc: 6049e4dd-120b-429d-ac6a-21eb712c3f85 --><!--EndFragment-->
