@@ -5,6 +5,7 @@
 파라미터 | 타입 | 필수여부 | 설명 | 특이사항
 -- | -- | -- | -- | --
 Authorization | String | O | JWT 토큰 | MASTER, MANAGER, HOST
+Content-Type | String | 필수 | application/json |  
 lodgeId | UUID | O | 객실 ID |  
 page | Integer | X | 페이지 |  
 size | Integer | X | 페이지 당 사이즈 |  
