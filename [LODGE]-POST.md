@@ -3,14 +3,14 @@
 
 | 파라미터 | 타입 | 필수여부 | 설명 | 권한 |
 | -- | -- | -- | -- | -- |
-| Authorization | String | 필수 | JWT 토큰 | ALL |
+| Authorization | String | 필수 | JWT 토큰 | MASTER, HOST, MANAGER |
 | Content-Type | String | 필수 | application/json |  
 
 <br>
 
 # 요청 예시
 ```
-POST /api/lodge
+POST /api/lodges
 
 {
 ”host_id”: Long,
