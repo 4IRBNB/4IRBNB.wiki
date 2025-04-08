@@ -4,10 +4,6 @@
 -- | -- | -- | -- | --
 Authorization | String | O | JWT 토큰 |  
 Content-Type | String | 필수 | application/json |  
-
-<!--EndFragment-->
-</body>
-</html>
 page | Integer | X | 페이지 |  
 size | Integer | X | 페이지 당 사이즈 |  
 sort | String | X | 정렬방식 |  
