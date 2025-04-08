@@ -4,8 +4,8 @@
 
 파라미터 | 타입 | 필수여부 | 설명 | 특이사항
 -- | -- | -- | -- | --
-Authorization | String | 필수 | JWT 토큰 | ALL
-Content-Type | String | 필수 | application/json |  
+Authorization | String | O | JWT 토큰 | ALL
+Content-Type | String | O | application/json |  
 
 
 <!-- notionvc: 18123404-98f0-4600-9a8a-91fd69dddeda --><!--EndFragment-->
