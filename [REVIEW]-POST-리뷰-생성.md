@@ -15,6 +15,7 @@ POST /api/reviews
 ```json
 {
   "userId": "BIGINT",
+  "lodgeId" : "UUID",
   "content": "TEXT",
   "rating": "ENUM"
 }
