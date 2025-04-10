@@ -10,12 +10,11 @@ Content-Type | String | 필수 | application/json
 ### 요청 예시
 
 ```
-POST /api/reviews
+POST /api/lodges/{lodgeId}/reviews
 ```
 ```json
 {
   "userId": "BIGINT",
-  "lodgeId": "UUID",
   "content": "TEXT",
   "rating": "ENUM"
 }
