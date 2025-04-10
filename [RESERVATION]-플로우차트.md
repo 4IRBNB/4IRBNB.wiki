@@ -1,6 +1,8 @@
 ## 초안 : 기술 도입 이전 플로우차트
-
+### 예약
 ![image](https://github.com/user-attachments/assets/be06e5d7-f6aa-4abf-8698-2e235c124673)
+### 결제
+![image](https://github.com/user-attachments/assets/365359ca-c7e0-4560-a3da-ee73cc4a3526)
 
 ## 발생 가능한 기술적 문제
 ### 1️⃣ 서비스 간 과도한 동기 통신
@@ -26,7 +28,10 @@
 
 
 ## 해결 방안 : Redis와 Kafka를 적용한 플로우 차트
+### 예약 
 ![image](https://github.com/user-attachments/assets/be8f54df-e8d6-49a6-ae60-e7edec1fb8a3)
+### 결제
+![image](https://github.com/user-attachments/assets/1f7185c0-45d3-49f2-b606-091ca5a985aa)
 
 ### 1️⃣ Redis를 도입하여 캐싱
 - 예약 정보에서 객실ID 와 체크인, 체크아웃 날짜를 캐싱하여 필터링 할 수 있는 정보로 활용한다.
