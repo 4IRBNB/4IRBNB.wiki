@@ -10,7 +10,7 @@ Content-Type | String | 필수 | application/json
 ### 요청 예시
 
 ```
-POST /api/lodges/{lodgeId}/reviews
+POST /api/reviews
 ```
 ```json
 {
