@@ -1,0 +1,89 @@
+## 플로우 차트 초안
+![리뷰 ver1 drawio](https://github.com/user-attachments/assets/428c60fb-3169-4b57-8185-af30fd6dc3dd)
+
+## 발생 가능한 문제
+
+### ⭐️ 별점 통계 : Redis
+
+- 리뷰가 작성/수정/삭제될 때마다 별점 평균, 총 리뷰 수, 별점 분포 등을 다시 계산해야 한다.
+
+**`문제1` 리뷰수가 많을 수록 계산할 때 많은 시간이 소요되고, 과도한 부하가 걸리게 된다**
+
+**`해결1` 이를 해결하기 위해 Redis 의 캐싱기능을 사용**
+
+  - 키-값 에 1(별점)-42(갯수) 이런식으로 저장해서 갯수가 불일치 하면 캐싱 삭제 후 다시 저장 하는 방식
+  - 만약 DB와 캐시에 저장된 값이 불일치 하는 경우, 해당 캐시를 삭제하고 다시 계산하여 저장하는 방식
+
+**`문제2` 리뷰가 수정/삭제 되는 경우 어쨌든 다시 계산을 해야하고, 변경된 데이터에서 일관성 문제가 발생하게 된다**
+
+  - ⚠️ 다시 계산을 하는데 데이터 일관성 문제가 발생하게 되는 걸까?
+
+    - 리뷰 작성/수정/삭제가 계속해서 발생하기 때문이다
+    - 다시 계산을 하는 사이에 → 어떤 사용자가 리뷰를 작성하면 → 계산을 시작한 시점에서의 DB와 실제 DB는 데이터가 불일치하는 경우가 생길 수 있다
+
+**`해결2` Redis 의 Hashes 사용해서 증분 처리 방식으로 해결**
+
+<details>
+<summary>🧩 생각한 로직</summary>
+ 1. Redis에 해당 데이터 저장
+
+```
+HSET rating_count 1 3
+HSET rating_count 2 3
+HSET rating_count 3 4
+HSET rating_count 4 4
+HSET rating_count 5 7
+SET total_score 73
+SET total_reviews 21
+```
+
+```
+rating_count:      # 별점 별 갯수 저장
+{
+  "1": 3,
+  "2": 3,
+  "3": 4,
+  "4": 4,
+  "5": 7
+}
+    
+total_score = 73   # (1*3)+(2*3)+(3*4)+(4*4)+(5*7) 총 별점
+total_reviews = 21 # 총 리뷰 수
+```
+    
+```
+⭐️ 평균 별점 = 총 별점 / 총 리뷰 수
+```
+
+2. 증분 처리 방식으로 해결
+- 리뷰 작성 : 별점 5점의 리뷰가 작성된 경우
+        
+```
+HINCRBY rating_count 5 1 # 별점 5의 리뷰 수 +1
+INCRBY total_score 5     # 총 별점 +5
+INCR total_reviews       # 총 리뷰 수 +1
+```
+        
+- `HINCRBY` : 증감 처리
+- `INCRBY` : 지정한 숫자(정수)만큼 증가
+- `INCR` : 숫자를 1씩 증가
+- 리뷰 수정 : 별점 4점의 리뷰가 2점으로 변경
+        
+```
+HINCRBY rating_count 4 -1 # 별점 4의 리뷰 수 -1
+HINCRBY rating_count 2 1  # 별점 2의 리뷰 수 +1
+INCRBY total_score -2     # 총 별점 -2 : (4*-1)+(2*1)
+```
+        
+- 리뷰 삭제 : 별점 3점의 리뷰가 삭제
+        
+```
+HINCRBY rating_count 3 -1  # 별점 3의 리뷰 수 -1
+DECRBY total_score 3       # 총 별점 -3
+DECR total_reviews         # 총 리뷰수 -1
+```
+        
+- `DECRBY` : 지정한 숫자(정수)만큼 감소
+- `DECR` : 숫자를 1씩 감소
+</details>
+
