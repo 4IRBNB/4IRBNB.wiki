@@ -17,7 +17,7 @@ POST /api/reviews
   "userId": "BIGINT",
   "lodgeId" : "UUID",
   "content": "TEXT",
-  "rating": "ENUM"
+  "rating": "BIGINT"
 }
 
 ```
@@ -27,6 +27,8 @@ POST /api/reviews
 {
   "data": {
     "reviewId": "UUID",
+    "content" : "TEXT",
+    "rating" : "BIGINT"
     "createAt": "LOCALDATETIME"
   },
   "pagination": null,
