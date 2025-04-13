@@ -28,7 +28,7 @@ POST /api/reviews
   "data": {
     "reviewId": "UUID",
     "content" : "TEXT",
-    "rating" : "BIGINT"
+    "rating" : "BIGINT",
     "createAt": "LOCALDATETIME"
   },
   "pagination": null,
