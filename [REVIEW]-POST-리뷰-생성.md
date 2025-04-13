@@ -27,6 +27,8 @@ POST /api/reviews
 {
   "data": {
     "reviewId": "UUID",
+    "userId": "BIGINT",
+    "lodgeId" : "UUID",
     "content" : "TEXT",
     "rating" : "BIGINT",
     "createAt": "LOCALDATETIME"
