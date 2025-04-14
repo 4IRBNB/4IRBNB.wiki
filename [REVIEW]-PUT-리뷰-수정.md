@@ -28,6 +28,11 @@ PUT /api/reviews/{reviewId}
 {
   "data": {
     "reviewId": "UUID",
+    "userId": "BIGINT",
+    "lodgeId" : "UUID",
+    "content" : "TEXT",
+    "rating" : "BIGINT",
+    "createAt": "LOCALDATETIME",
     "updatedAt": "LOCALDATETIME"
   },
   "pagination": null,
