@@ -28,16 +28,6 @@
  1. Redis에 해당 데이터 저장
 
 ```
-HSET rating_count 1 3
-HSET rating_count 2 3
-HSET rating_count 3 4
-HSET rating_count 4 4
-HSET rating_count 5 7
-SET total_score 73
-SET total_reviews 21
-```
-
-```
 rating_count:      # 별점 별 갯수 저장
 {
   "1": 3,
@@ -50,10 +40,7 @@ rating_count:      # 별점 별 갯수 저장
 total_score = 73   # (1*3)+(2*3)+(3*4)+(4*4)+(5*7) 총 별점
 total_reviews = 21 # 총 리뷰 수
 ```
-    
-```
-⭐️ 평균 별점 = 총 별점 / 총 리뷰 수
-```
+
 
 2. 증분 처리 방식으로 해결
 - 리뷰 작성 : 별점 5점의 리뷰가 작성된 경우
